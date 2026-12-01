@@ -19,7 +19,12 @@ $RECYCLE.BIN/
 
 # Exclude
 index-0.html
-/docs/superpowers/
+/docs/
+/design-system/
+*.md
+.superpowers
+visual-qa.spec.js
+eslint.config.js
 
 # Dependencies
 node_modules/
