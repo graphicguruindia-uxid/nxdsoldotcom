@@ -80,3 +80,29 @@
 
 ## Notes
 - All deletions were git-tracked, fully recoverable via git restore
+
+## UX Designer Actions Completed (2026-12-08)
+- ✅ **My Library mockup built** (`design-system/ai-content-templates/mockups/my-library.html`)
+  - Implements `pages/my-library.md`: card list (not table), template/category/word/cost metadata, relative + ISO timestamps
+  - Search (300ms debounce), category filter + removable chips, sort (newest/oldest/most used/most expensive)
+  - Bulk selection with select-all + indeterminate state, floating glass action bar, native `<dialog>` delete confirmation, duplicate, export toast, load-more pagination
+  - Empty (never generated) and no-match search states, plus Populated/Empty demo tabs
+  - Desktop hover actions; always-visible actions and full-width bulk bar on mobile
+- ✅ **Saved-output view added to generation workspace** (`generation-workspace.html?readonly=1`)
+  - Read-only banner with version badge, disabled variable inputs, generation controls hidden, per-block regenerate/copy kept, inline edit toggle
+  - Default workspace demo is unchanged (query-gated)
+  - This gives My Library "Open" links a real destination instead of a broken loop
+- ✅ **Mockup README** (`mockups/README.md`)
+  - Review instructions, file map, interaction checklist, design decisions
+  - Deliberate spec deviations documented (native checkbox semantics instead of invalid `aria-selected`; transparent selection border to avoid layout shift)
+  - Open questions for engineering: output-detail data, versioning, export format, usage limits, pagination vs infinite scroll, search scope, delete recovery
+- ✅ **Verification**
+  - Playwright smoke checks: 10 initial → 13 rows on load-more, selection/bulk bar, delete dialog flow, category chip filter, no-match + empty states, read-only mode toggle; default workspace unaffected
+  - 0 console/page errors at 1280px and 390px; screenshots reviewed
+  - No new lint surface (mockups are standalone HTML; repo lint covers `css/` and `js/` only)
+- ✅ **Lint regression fixed after NEX-18 logo change**
+  - `css/style.css` had a malformed commented-out `.logo-navbar` block plus a single-line `.logo-caption` rule → 5 stylelint errors, which would fail CI
+  - Removed the dead commented rule and formatted `.logo-caption` (`display: block; font-size: 10px;`); visual output unchanged
+  - `npm run lint` now passes (CSS + JS, 0 errors)
+- ℹ️ **Git note:** commit `a11765a` expanded `.gitignore` to exclude `/docs/`, `/design-system/`, and `*.md`. The mockup deliverables therefore remain local by project policy; not force-added.
+- ⏳ **Optional follow-up:** bump `.logo-caption` from 10px to ≥11–12px and clean trailing spaces in the two brand lines (index.html 86/284). Left for owner review since it changes NEX-18 styling.
